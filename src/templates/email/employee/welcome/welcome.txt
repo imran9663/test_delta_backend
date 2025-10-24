@@ -1,0 +1,72 @@
+================================================================================
+WELCOME TO {{companyName}}
+================================================================================
+
+Hi {{firstName}},
+
+We're excited to welcome you to the team! Your account has been created and is 
+ready to go. Below you'll find your login credentials to access our systems and 
+start your journey with us.
+
+================================================================================
+YOUR LOGIN CREDENTIALS
+================================================================================
+
+Email Address:           {{email}}
+Username:                {{username}}
+Temporary Password:      {{tempPassword}}
+
+================================================================================
+🔒 SECURITY FIRST
+================================================================================
+
+This temporary password is for your first login only. YOU'LL BE REQUIRED TO 
+CREATE A NEW PASSWORD when you access your account. Choose a strong password 
+with at least 12 characters, including uppercase, lowercase, numbers, and 
+symbols.
+
+SET UP YOUR ACCOUNT:
+{{changePasswordUrl}}
+
+================================================================================
+COMPANY INFORMATION
+================================================================================
+
+Organization:            {{companyName}}
+
+================================================================================
+NEED ASSISTANCE?
+================================================================================
+
+Our team is here to help you get started. If you have any questions or run 
+into any issues, please reach out to:
+
+HR Department:           {{hrEmail}}
+Support Team:            {{supportEmail}}
+
+================================================================================
+CONTACT INFORMATION
+================================================================================
+
+{{companyName}}
+{{companyAddress}}
+{{companyPhone}} • {{companyEmail}}
+
+Website:                 {{websiteUrl}}
+Privacy Policy:          {{privacyPolicyUrl}}
+Terms of Service:        {{termsUrl}}
+
+================================================================================
+CONNECT WITH US
+================================================================================
+
+Facebook:                {{facebookUrl}}
+Twitter:                 {{twitterUrl}}
+LinkedIn:                {{linkedinUrl}}
+
+================================================================================
+
+© {{year}} {{companyName}}. All rights reserved.
+This is an automated message. Please do not reply to this email.
+
+================================================================================

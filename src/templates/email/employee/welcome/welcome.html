@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Welcome to {{companyName}}</title>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        img {
+            border: 0;
+            display: block;
+            outline: none;
+            text-decoration: none;
+            max-width: 100%;
+        }
+
+        a {
+            color: #1e40af;
+            text-decoration: none;
+        }
+
+        .email-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 50px 40px 40px;
+            text-align: center;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #dc2626 0%, #16a34a 50%, #2563eb 100%) 1;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin: 0 auto 20px;
+        }
+
+        .header-title {
+            color: #1e293b;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .header-subtitle {
+            color: #64748b;
+            font-size: 15px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .content {
+            padding: 45px 40px;
+        }
+
+        .greeting {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .intro {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 28px;
+            margin: 32px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .card-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .credential-row {
+            display: flex;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        .credential-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .credential-label {
+            font-weight: 600;
+            color: #475569;
+            min-width: 170px;
+            font-size: 14px;
+        }
+
+        .credential-value {
+            color: #0f172a;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            word-break: break-all;
+            background: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            flex: 1;
+        }
+
+        .alert {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 28px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .alert-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            color: #78350f;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .alert-text {
+            color: #92400e;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .cta-container {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #ffffff;
+            padding: 15px 45px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .cta-link {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .cta-link a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 28px 0;
+        }
+
+        .info-box-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .info-box-icon {
+            width: 22px;
+            height: 22px;
+            margin-right: 10px;
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-item:first-child {
+            padding-top: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #475569;
+            min-width: 140px;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #0f172a;
+            font-size: 14px;
+        }
+
+        .help-section {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-radius: 10px;
+            padding: 28px;
+            margin: 35px 0;
+            text-align: center;
+        }
+
+        .help-icon-container {
+            margin-bottom: 16px;
+        }
+
+        .help-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+
+        .help-title {
+            font-weight: 700;
+            color: #1e40af;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .help-text {
+            color: #1e40af;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .help-text a {
+            color: #1e3a8a;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, #dc2626 0%, #16a34a 50%, #2563eb 100%) 1;
+            padding: 35px 40px;
+            text-align: center;
+        }
+
+        .footer-company {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            margin: 18px 0;
+        }
+
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #2563eb;
+        }
+
+        .social-links {
+            margin: 18px 0;
+        }
+
+        .social-links a {
+            color: #64748b;
+            margin: 0 8px;
+            font-size: 13px;
+        }
+
+        .social-links a:hover {
+            color: #2563eb;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+            margin: 30px 0;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .email-wrapper {
+                width: 100% !important;
+            }
+
+            .header {
+                padding: 35px 24px 30px !important;
+            }
+
+            .content {
+                padding: 32px 24px !important;
+            }
+
+            .greeting {
+                font-size: 22px !important;
+            }
+
+            .header-title {
+                font-size: 24px !important;
+            }
+
+            .card {
+                padding: 20px !important;
+            }
+
+            .cta-button {
+                width: 100%;
+                padding: 14px 32px !important;
+            }
+
+            .credential-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .credential-label {
+                margin-bottom: 6px;
+            }
+
+            .credential-value {
+                width: 100%;
+            }
+
+            .info-item {
+                flex-direction: column;
+            }
+
+            .info-label {
+                margin-bottom: 4px;
+            }
+
+            .alert {
+                flex-direction: column;
+            }
+
+            .alert-icon {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f5f5">
+        <tr>
+            <td align="center" style="padding: 30px 15px;">
+                <table class="email-wrapper" width="650" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff"
+                    style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); border-radius: 12px; overflow: hidden;">
+
+                    <!-- Header -->
+                    <tr>
+                        <td class="header"
+                            style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); padding: 50px 40px 40px; text-align: center;">
+                            <img src="{{logoUrl}}" alt="{{companyName}}" class="logo"
+                                style="max-width: 200px; height: auto; margin: 0 auto 20px;">
+                            <h1 class="header-title"
+                                style="color: #1e293b; font-size: 28px; font-weight: 700; margin: 0;">Welcome to
+                                {{companyName}}</h1>
+                            <p class="header-subtitle"
+                                style="color: #64748b; font-size: 15px; margin-top: 8px; font-style: italic;">We Make
+                                Your Identity</p>
+                        </td>
+                    </tr>
+
+                    <!-- Content -->
+                    <tr>
+                        <td class="content" style="padding: 45px 40px;">
+
+                            <h2 class="greeting"
+                                style="font-size: 26px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Hi
+                                {{firstName}},</h2>
+
+                            <p class="intro"
+                                style="color: #475569; font-size: 15px; line-height: 1.8; margin-bottom: 35px;">
+                                We're excited to welcome you to the team! Your account has been created and is ready to
+                                go. Below you'll find your login credentials to access our systems and start your
+                                journey with us.
+                            </p>
+
+                            <!-- Credentials Card -->
+                            <div class="card"
+                                style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 28px; margin: 32px 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);">
+                                <div class="card-header"
+                                    style="display: flex; align-items: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #f1f5f9;">
+                                    <svg class="card-icon" style="width: 24px; height: 24px; margin-right: 10px;"
+                                        viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span class="card-title"
+                                        style="font-size: 15px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.5px;">Your
+                                        Login Credentials</span>
+                                </div>
+
+                                <div class="credential-row"
+                                    style="display: flex; margin-bottom: 16px; align-items: center;">
+                                    <span class="credential-label"
+                                        style="font-weight: 600; color: #475569; min-width: 170px; font-size: 14px;">Email
+                                        Address</span>
+                                    <span class="credential-value"
+                                        style="color: #0f172a; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 14px; background: #f8fafc; padding: 8px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">{{email}}</span>
+                                </div>
+
+                                <div class="credential-row"
+                                    style="display: flex; margin-bottom: 16px; align-items: center;">
+                                    <span class="credential-label"
+                                        style="font-weight: 600; color: #475569; min-width: 170px; font-size: 14px;">Username</span>
+                                    <span class="credential-value"
+                                        style="color: #0f172a; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 14px; background: #f8fafc; padding: 8px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">{{username}}</span>
+                                </div>
+
+                                <div class="credential-row"
+                                    style="display: flex; margin-bottom: 0; align-items: center;">
+                                    <span class="credential-label"
+                                        style="font-weight: 600; color: #475569; min-width: 170px; font-size: 14px;">Temporary
+                                        Password</span>
+                                    <span class="credential-value"
+                                        style="color: #0f172a; font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 14px; background: #f8fafc; padding: 8px 14px; border-radius: 6px; border: 1px solid #e2e8f0;">{{tempPassword}}</span>
+                                </div>
+                            </div>
+
+                            <!-- Security Alert -->
+                            <div class="alert"
+                                style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-left: 4px solid #f59e0b; border-radius: 8px; padding: 20px; margin: 28px 0; display: flex;">
+                                <svg class="alert-icon"
+                                    style="width: 24px; height: 24px; margin-right: 14px; flex-shrink: 0; margin-top: 2px;"
+                                    viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <div class="alert-content">
+                                    <div class="alert-title"
+                                        style="font-weight: 700; color: #78350f; font-size: 15px; margin-bottom: 6px;">
+                                        Security First</div>
+                                    <div class="alert-text" style="color: #92400e; font-size: 14px; line-height: 1.6;">
+                                        This temporary password is for your first login only. <strong>You'll be required
+                                            to create a new password</strong> when you access your account. Choose a
+                                        strong password with at least 12 characters, including uppercase, lowercase,
+                                        numbers, and symbols.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CTA -->
+                            <div class="cta-container" style="text-align: center; margin: 40px 0; padding: 30px 0;">
+                                <a href="{{changePasswordUrl}}" class="cta-button"
+                                    style="display: inline-block; background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color: #ffffff; padding: 15px 45px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+                                    Set Up Your Account
+                                </a>
+                                <div class="cta-link"
+                                    style="display: block; color: #64748b; font-size: 13px; margin-top: 14px;">
+                                    Or visit: <a href="{{changePasswordUrl}}"
+                                        style="color: #2563eb; text-decoration: underline;">{{changePasswordUrl}}</a>
+                                </div>
+                            </div>
+
+                            <div class="divider"
+                                style="height: 1px; background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%); margin: 30px 0;">
+                            </div>
+
+                            <!-- Company Info -->
+                            <div class="info-box"
+                                style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 10px; padding: 24px; margin: 28px 0;">
+                                <div class="info-box-header"
+                                    style="display: flex; align-items: center; margin-bottom: 16px;">
+                                    <svg class="info-box-icon" style="width: 22px; height: 22px; margin-right: 10px;"
+                                        viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                    </svg>
+                                    <span class="info-box-title"
+                                        style="font-weight: 700; color: #1e293b; font-size: 15px;">Company
+                                        Information</span>
+                                </div>
+
+                                <div class="info-item"
+                                    style="display: flex; padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                                    <span class="info-label"
+                                        style="font-weight: 600; color: #475569; min-width: 140px; font-size: 14px;">Organization</span>
+                                    <span class="info-value"
+                                        style="color: #0f172a; font-size: 14px;">{{companyName}}</span>
+                                </div>
+                            </div>
+
+                            <!-- Help Section -->
+                            <div class="help-section"
+                                style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 10px; padding: 28px; margin: 35px 0; text-align: center;">
+                                <div class="help-icon-container" style="margin-bottom: 16px;">
+                                    <svg class="help-icon" style="width: 32px; height: 32px; display: inline-block;"
+                                        viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="help-title"
+                                    style="font-weight: 700; color: #1e40af; font-size: 17px; margin-bottom: 10px;">
+                                    Need Assistance?
+                                </div>
+                                <p class="help-text" style="color: #1e40af; font-size: 14px; line-height: 1.7;">
+                                    Our team is here to help you get started. If you have any questions or run into any
+                                    issues, please reach out to <a href="mailto:{{hrEmail}}"
+                                        style="color: #1e3a8a; font-weight: 600; text-decoration: underline;">{{hrEmail}}</a>
+                                    or contact our support team at <a href="mailto:{{supportEmail}}"
+                                        style="color: #1e3a8a; font-weight: 600; text-decoration: underline;">{{supportEmail}}</a>.
+                                </p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td class="footer"
+                            style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); padding: 35px 40px; text-align: center;">
+
+                            <div class="footer-company"
+                                style="font-size: 13px; color: #475569; line-height: 1.8; margin-bottom: 18px;">
+                                <strong>{{companyName}}</strong><br>
+                                {{companyAddress}}<br>
+                                {{companyPhone}} • {{companyEmail}}
+                            </div>
+
+                            <div class="footer-links" style="margin: 18px 0;">
+                                <a href="{{websiteUrl}}"
+                                    style="color: #64748b; text-decoration: none; margin: 0 10px; font-size: 13px; font-weight: 500;">Website</a>
+                                <a href="{{privacyPolicyUrl}}"
+                                    style="color: #64748b; text-decoration: none; margin: 0 10px; font-size: 13px; font-weight: 500;">Privacy</a>
+                                <a href="{{termsUrl}}"
+                                    style="color: #64748b; text-decoration: none; margin: 0 10px; font-size: 13px; font-weight: 500;">Terms</a>
+                            </div>
+
+                            <div class="social-links" style="margin: 18px 0;">
+                                <a href="{{facebookUrl}}"
+                                    style="color: #64748b; margin: 0 8px; font-size: 13px;">Facebook</a> •
+                                <a href="{{twitterUrl}}"
+                                    style="color: #64748b; margin: 0 8px; font-size: 13px;">Twitter</a> •
+                                <a href="{{linkedinUrl}}"
+                                    style="color: #64748b; margin: 0 8px; font-size: 13px;">LinkedIn</a>
+                            </div>
+
+                            <div class="footer-copyright"
+                                style="font-size: 12px; color: #94a3b8; margin-top: 20px; line-height: 1.6;">
+                                © {{year}} {{companyName}}. All rights reserved.<br>
+                                This is an automated message. Please do not reply to this email.
+                            </div>
+
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

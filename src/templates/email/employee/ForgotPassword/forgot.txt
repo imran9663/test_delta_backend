@@ -1,0 +1,90 @@
+================================================================================
+PASSWORD RESET REQUEST - {{companyName}}
+================================================================================
+
+Hi {{firstName}},
+
+We received a request to reset the password for your account. If you made this 
+request, use the link below to create a new password. If you didn't request a 
+password reset, you can safely ignore this email.
+
+================================================================================
+REQUEST DETAILS
+================================================================================
+
+Account Email:      {{email}}
+Request Time:       {{requestTime}}
+IP Address:         {{ipAddress}}
+Link Valid Until:   {{expiryTime}}
+
+================================================================================
+RESET YOUR PASSWORD
+================================================================================
+
+Click or copy this link to reset your password:
+
+{{resetPasswordUrl}}
+
+This link will expire in {{expiryDuration}}.
+
+================================================================================
+IMPORTANT SECURITY INFORMATION
+================================================================================
+
+⚠️ For your security, make sure to:
+
+• Use a strong password with at least 12 characters
+• Include uppercase, lowercase, numbers, and symbols
+• Don't reuse passwords from other accounts
+• Never share this reset link with anyone
+
+================================================================================
+DIDN'T REQUEST THIS?
+================================================================================
+
+⚠️ SECURITY ALERT
+
+If you didn't request a password reset, your account may be at risk. 
+
+Please contact our security team immediately at:
+{{securityEmail}}
+
+Or change your password as a precaution. You can safely ignore this email 
+if you don't want to reset your password.
+
+================================================================================
+NEED HELP?
+================================================================================
+
+If you're having trouble resetting your password or have security concerns, 
+our support team is here to help.
+
+Email:  {{supportEmail}}
+Phone:  {{supportPhone}}
+
+================================================================================
+ABOUT {{companyName}}
+================================================================================
+
+{{companyName}}
+{{companyAddress}}
+{{companyPhone}} • {{companyEmail}}
+
+Website:        {{websiteUrl}}
+Privacy Policy: {{privacyPolicyUrl}}
+Terms of Use:   {{termsUrl}}
+Security Info:  {{securityUrl}}
+
+Connect with us:
+Facebook:  {{facebookUrl}}
+Twitter:   {{twitterUrl}}
+LinkedIn:  {{linkedinUrl}}
+
+================================================================================
+
+© {{year}} {{companyName}}. All rights reserved.
+This is an automated security message. Please do not reply to this email.
+
+We Make Your Identity
+
+================================================================================
